@@ -139,8 +139,6 @@ After making these changes, I tested the booking process again to check whether 
 
 The Android preview build is generated using Expo Application Services (EAS Build).
 
-**APK Link:** [PASTE YOUR EAS PREVIEW BUILD LINK HERE]
-
 ## Project Information
 
 - **Project Name:** TutorHub
