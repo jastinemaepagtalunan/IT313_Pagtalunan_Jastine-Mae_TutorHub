@@ -111,18 +111,29 @@ To check TypeScript errors, use:
 ```bash
 npx tsc --noEmit
 ```
+## Problem Encountered
 
-## Debugging Experience
+One of the problems I encountered while developing TutorHub was that after booking a tutoring session, the BOOKED badge did not immediately appear on the Sessions screen. I also encountered some errors while connecting the booking screen and the booking data.
 
-**Problem encountered:** [Write one actual error or problem you experienced while developing TutorHub.]
+### 1. Reproduce
 
-**1. Reproduce:** [Explain how the error happened.]
+The problem happened when I selected a tutoring session and submitted the booking form. After successfully booking the session and returning to the Sessions screen, the BOOKED badge did not immediately update.
 
-**2. Locate:** [Explain which file or part of the application caused the problem.]
+### 2. Locate
 
-**3. Explain:** [Explain why the error happened.]
+I checked the `BookSessionScreen.tsx`, `bookings.ts`, `SessionsScreen.tsx`, and `SessionCard.tsx` files because these files handle the booking process and display the booking status.
 
-**4. Fix:** [Explain what you changed to resolve the error.]
+### 3. Explain
+
+The problem happened because the booking information was updated in the booking data, but the Sessions screen did not automatically refresh its displayed information after returning from the booking screen.
+
+### 4. Fix
+
+To resolve the problem, I updated the booking-related functions in `bookings.ts` and added a screen refresh mechanism in `SessionsScreen.tsx` using `useFocusEffect` and `extraData` in the FlatList.
+
+I also updated `SessionCard.tsx` to display the BOOKED badge based on the booking status.
+
+After making these changes, I tested the booking process again to check whether the booking status was displayed correctly.
 
 ## Android Preview Build
 
